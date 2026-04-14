@@ -5,8 +5,8 @@ class TennisGame3:
     self.p1_score = 0
     self.p2_score = 0
 
-  def won_point(self, n):
-    if n == self.p1_name:
+  def won_point(self, won_name):
+    if won_name == self.p1_name:
       self.p1_score += 1
     else:
       self.p2_score += 1
