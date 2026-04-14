@@ -1,27 +1,31 @@
 class TennisGame3:
-    def __init__(self, player1_name, player2_name):
-        self.p1_n = player1_name
-        self.p2_n = player2_name
-        self.p1 = 0
-        self.p2 = 0
+  def __init__(self, player1_name, player2_name):
+    self.p1_name = player1_name
+    self.p2_name = player2_name
+    self.p1_score = 0
+    self.p2_score = 0
 
-    def won_point(self, n):
-        if n == "player1":
-            self.p1 += 1
-        else:
-            self.p2 += 1
+  def won_point(self, n):
+    if n == self.p1_name:
+      self.p1_score += 1
+    else:
+      self.p2_score += 1
 
-    def score(self):
-        if (self.p1 < 4 and self.p2 < 4) and (self.p1 + self.p2 < 6):
-            p = ["Love", "Fifteen", "Thirty", "Forty"]
-            s = p[self.p1]
-            return s + "-All" if (self.p1 == self.p2) else s + "-" + p[self.p2]
-        else:
-            if self.p1 == self.p2:
-                return "Deuce"
-            s = self.p1_n if self.p1 > self.p2 else self.p2_n
-            return (
-                "Advantage " + s
-                if ((self.p1 - self.p2) * (self.p1 - self.p2) == 1)
-                else "Win for " + s
-            )
+  def score(self):
+    if self.p1_score == self.p2_score and self.p1_score + self.p2_score > 5:
+      return "Deuce"
+
+    if self.p1_score < 4 and self.p2_score < 4:
+      points_strings = ["Love", "Fifteen", "Thirty", "Forty"]
+      p1_points_string = points_strings[self.p1_score]
+      p2_points_string = points_strings[self.p2_score]
+      if self.p1_score == self.p2_score:
+        return p1_points_string + "-All"
+      else:
+        return p1_points_string + "-" + p2_points_string
+
+    name_string = self.p1_name if self.p1_score > self.p2_score else self.p2_name
+    if (self.p1_score - self.p2_score) * (self.p1_score - self.p2_score) == 1:
+      return "Advantage " + name_string
+    else:
+      return "Win for " + name_string
