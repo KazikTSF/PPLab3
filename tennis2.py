@@ -51,14 +51,6 @@ class TennisGame2:
 
     return result
 
-  def add_to_p1(self, number):
-    for i in range(number):
-      self.p1_plus_one()
-
-  def add_to_p2(self, number):
-    for i in range(number):
-      self.p2_plus_one()
-
   def p1_plus_one(self):
     self.p1points += 1
 
