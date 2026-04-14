@@ -1,103 +1,66 @@
+def get_string_points(points):
+  if points == 0:
+    return "Love"
+  elif points == 1:
+    return "Fifteen"
+  elif points == 2:
+    return "Thirty"
+  elif points == 3:
+    return "Forty"
+  return ""
+
+
 class TennisGame2:
-    def __init__(self, player1_name, player2_name):
-        self.player1_name = player1_name
-        self.player2_name = player2_name
-        self.p1points = 0
-        self.p2points = 0
+  def __init__(self, player1_name, player2_name):
+    self.player1_name = player1_name
+    self.player2_name = player2_name
+    self.p1points = 0
+    self.p2points = 0
 
-    def won_point(self, player_name):
-        if player_name == "player1":
-            self.p1_score()
-        else:
-            self.p2_score()
+  def won_point(self, player_name):
+    if player_name == "player1":
+      self.p1_plus_one()
+    else:
+      self.p2_plus_one()
 
-    def score(self):
-        result = ""
-        if self.p1points == self.p2points and self.p1points < 3:
-            if self.p1points == 0:
-                result = "Love"
-            if self.p1points == 1:
-                result = "Fifteen"
-            if self.p1points == 2:
-                result = "Thirty"
-            result += "-All"
-        if self.p1points == self.p2points and self.p1points > 2:
-            result = "Deuce"
+  def score(self):
+    if (self.p1points >= 4 and self.p2points >= 0 and (
+        self.p1points - self.p2points) >= 2):
+      result = "Win for player1"
+    elif (self.p2points >= 4 and self.p1points >= 0 and (
+        self.p2points - self.p1points) >= 2):
+      result = "Win for player2"
 
-        p1res = ""
-        p2res = ""
-        if self.p1points > 0 and self.p2points == 0:
-            if self.p1points == 1:
-                p1res = "Fifteen"
-            if self.p1points == 2:
-                p1res = "Thirty"
-            if self.p1points == 3:
-                p1res = "Forty"
+    elif self.p1points > self.p2points >= 3:
+      result = "Advantage player1"
+    elif self.p2points > self.p1points >= 3:
+      result = "Advantage player2"
 
-            p2res = "Love"
-            result = p1res + "-" + p2res
-        if self.p2points > 0 and self.p1points == 0:
-            if self.p2points == 1:
-                p2res = "Fifteen"
-            if self.p2points == 2:
-                p2res = "Thirty"
-            if self.p2points == 3:
-                p2res = "Forty"
+    elif self.p1points == self.p2points and self.p1points < 3:
+      result = get_string_points(self.p1points)
+      result += "-All"
 
-            p1res = "Love"
-            result = p1res + "-" + p2res
+    elif self.p1points == self.p2points and self.p1points > 2:
+      result = "Deuce"
 
-        if self.p1points > self.p2points and self.p1points < 4:
-            if self.p1points == 2:
-                p1res = "Thirty"
-            if self.p1points == 3:
-                p1res = "Forty"
-            if self.p2points == 1:
-                p2res = "Fifteen"
-            if self.p2points == 2:
-                p2res = "Thirty"
-            result = p1res + "-" + p2res
-        if self.p2points > self.p1points and self.p2points < 4:
-            if self.p2points == 2:
-                p2res = "Thirty"
-            if self.p2points == 3:
-                p2res = "Forty"
-            if self.p1points == 1:
-                p1res = "Fifteen"
-            if self.p1points == 2:
-                p1res = "Thirty"
-            result = p1res + "-" + p2res
+    else:
+      p1res = get_string_points(self.p1points)
+      p2res = get_string_points(self.p2points)
 
-        if self.p1points > self.p2points and self.p2points >= 3:
-            result = "Advantage player1"
+      result = p1res + "-" + p2res
 
-        if self.p2points > self.p1points and self.p1points >= 3:
-            result = "Advantage player2"
+    return result
 
-        if (
-            self.p1points >= 4
-            and self.p2points >= 0
-            and (self.p1points - self.p2points) >= 2
-        ):
-            result = "Win for player1"
-        if (
-            self.p2points >= 4
-            and self.p1points >= 0
-            and (self.p2points - self.p1points) >= 2
-        ):
-            result = "Win for player2"
-        return result
+  def add_to_p1(self, number):
+    for i in range(number):
+      self.p1_plus_one()
 
-    def set_p1_score(self, number):
-        for i in range(number):
-            self.p1_score()
+  def add_to_p2(self, number):
+    for i in range(number):
+      self.p2_plus_one()
 
-    def set_p2_score(self, number):
-        for i in range(number):
-            self.p2_score()
+  def p1_plus_one(self):
+    self.p1points += 1
 
-    def p1_score(self):
-        self.p1points += 1
-
-    def p2_score(self):
-        self.p2points += 1
+  def p2_plus_one(self):
+    self.p2points += 1
