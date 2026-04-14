@@ -25,7 +25,7 @@ class TennisGame3:
         return p1_points_string + "-" + p2_points_string
 
     name_string = self.p1_name if self.p1_score > self.p2_score else self.p2_name
-    if (self.p1_score - self.p2_score) * (self.p1_score - self.p2_score) == 1:
+    if abs(self.p1_score - self.p2_score) == 1:
       return "Advantage " + name_string
     else:
       return "Win for " + name_string
